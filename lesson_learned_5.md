@@ -218,6 +218,8 @@ Io의 `yieldToEventLoop` 문제(JS event loop 굶기기)가 BEAM에서는 구조
 
 ## 14. Io + WASM: 설계와 생존의 일치
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · 힙에 보존된 프레임을 tick 스케줄러가 재개한다. [레슨 9](lesson_learned_9.md)
+
 Io의 heap 기반 frame이 WASM과 구조적으로 완벽히 맞아떨어졌다. WASM은 동기 실행이라 stack 기반 언어의 async가 근본적으로 어렵다. 반환하면 stack이 사라지기 때문이다. Io는 실행 상태를 heap에 보존하기 때문에 WASM이 완전히 종료된 후 나중에 재개해도 중단점이 살아있다. status=2 패턴이 자연스럽게 나오는 이유다.
 
 아이러니: Io의 "sender는 receiver를 모른다" 철학이 생존 전략에도 그대로 반영됐다. JS Promise, Node.js event loop — 누가 올지 몰라도 IoFuture bridge로 받아서 해석한다. 언어의 철학이 생존 방식이 됐다.

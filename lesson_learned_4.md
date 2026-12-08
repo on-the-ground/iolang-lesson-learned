@@ -4,6 +4,8 @@
 
 ## 1. io.lobby.method() vs ioEval — sync/async 분리
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · `ioCall`은 일반 Lobby 메서드와 내부에서 JS Promise를 기다리는 Lobby 메서드를 같은 방식으로 호출한다. [레슨 9](lesson_learned_9.md)
+
 `io.lobby.method()` (IoProxy)는 `io_send` 기반 동기 호출이다.  
 Io 메서드 내부에 `@actor await`가 있으면 동작하지 않는다 — `io_send`는 AWAIT_JS(status=2)를 처리하지 못한다.
 
@@ -78,6 +80,8 @@ Promise executor는 동기 실행된다. 래핑해도 event loop은 막힌다.
 ---
 
 ## 6. Cooperative scheduling — yield 체인의 전모
+
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · JS Promise 대기는 해당 코루틴에 적용된다. `timeSlice`로 Worker의 JS 이벤트 루프에 실행 기회를 줄 수 있다. `@`가 반환한 Future는 결과처럼 사용한다. [레슨 9](lesson_learned_9.md)
 
 ### WASM suspend vs Io coroutine switch
 

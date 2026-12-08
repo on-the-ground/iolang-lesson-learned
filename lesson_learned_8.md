@@ -4,6 +4,8 @@
 
 ## 1. `bridge.mjs` vs `_bridge.mjs` — 두 파일의 역할 분리
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · `bridge.mjs`가 Worker 풀을 관리하고 `bridge-worker.mjs`가 `@iolanguage/io`로 VM을 시작한다. [레슨 9](lesson_learned_9.md)
+
 `@on-the-ground/io-nodejs` 패키지에는 두 개의 bridge 파일이 있다.
 
 | 파일 | 역할 | `ioFiles` 지원 |
@@ -159,6 +161,8 @@ b := block(x println)  # locals 객체만 캡처
 ---
 
 ## 9. `ioCall` 반환값: `capturedOutput`과 return value는 합쳐진다
+
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · `ioCall`은 메서드의 최종 값을 텍스트로 반환한다. `println`은 진단 출력이며 `nil` 반환값은 빈 문자열이다. [레슨 9](lesson_learned_9.md)
 
 `ioEval` 내부:
 

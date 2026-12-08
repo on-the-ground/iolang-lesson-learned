@@ -623,6 +623,8 @@ e catch(NetworkError, ...)
 
 ### `==>` 출력 메커니즘 (println 없이)
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · `ioEval` 출력에는 대기 전의 `println`도 들어간다. `ioCall`은 stdout을 거치지 않고 계산 결과를 돌려준다. [레슨 9](lesson_learned_9.md)
+
 `ioEval`은 REPL evaluator를 쓴다. REPL은 **표현식의 반환값을 자동으로 `==> value` 형태로 출력**한다.
 
 ```
@@ -779,6 +781,8 @@ module scope 변수는 접근 불가. `globalThis.myFunc = ...`으로 노출해�
 
 ## 24. 비동기 대기 수단 정리 및 `@@` 오해 주의
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · 미결 JS Promise를 기다리는 동안 다른 코루틴과 큐에 든 `@@` 작업이 실행될 수 있다. [레슨 9](lesson_learned_9.md)
+
 | | 방식 | 대기 여부 |
 |---|---|---|
 | `@` (futureSend) | FutureProxy 반환, 메시지 보내는 순간 resolve | **대기함** |
@@ -799,6 +803,8 @@ heap 기반 frame 덕분에 Io가 실행 상태를 통째로 보존한 채 통�
 ---
 
 ## 25. JS event loop으로 명시적 yield하는 방법 (현재 미비)
+
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · CPU 작업 중 Worker의 JS 이벤트 루프에 차례를 주려면 `timeSlice`를 설정할 수 있다. [레슨 9](lesson_learned_9.md)
 
 **Io에 공식적인 "JS event loop yield" primitive가 없다.**
 

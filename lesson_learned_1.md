@@ -31,6 +31,8 @@ WebAssembly.instantiate(bytes, importObject)
 
 ## 3. 표준 Bridge API (Bridge.md 기준)
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · Node 패키지의 공개 진입점은 `loadIo`, `ioCall`, `ioEval`, `closeIo`다. `ioCall`로 Lobby에 직접 정의한 메서드를 호출한다. [레슨 9](lesson_learned_9.md)
+
 공식 인터페이스는 `/opt/io/agents/wasm/Bridge.md` 참조.
 
 ```javascript
@@ -47,6 +49,8 @@ io.send(handle, msg, ...args)  // 저수준 — handle이 가리키는 Io 객체
 
 ## 4. WASM exports 핵심 목록
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · 호스트는 `io_tick`과 `io_next_wake_ms`로 스케줄러를 구동한다. [레슨 9](lesson_learned_9.md)
+
 | export | 역할 |
 |--------|------|
 | `io_init()` | Io VM 초기화 |
@@ -62,6 +66,8 @@ io.send(handle, msg, ...args)  // 저수준 — handle이 가리키는 Io 객체
 ---
 
 ## 5. 비동기 평가 상태 머신
+
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · Promise를 기다리는 코루틴은 Future에 대기하고, Promise가 끝나면 호스트가 다음 tick을 예약한다. [레슨 9](lesson_learned_9.md)
 
 `io_eval_input` / `io_resume_eval`의 반환값:
 
@@ -96,6 +102,8 @@ async function ioEval(code) {
 ---
 
 ## 6. output_clear() — 가장 중요한 함정
+
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · `ioEval`은 `await` 전의 출력도 보존한다. `ioCall`에서는 메서드 반환값과 진단 출력이 별개다. [레슨 9](lesson_learned_9.md)
 
 **C 소스 `io_browser.c`의 `do_resume_eval`은 재개 시 출력 버퍼를 먼저 비운다.**
 
@@ -276,6 +284,8 @@ jsfunction("return Promise.resolve(arguments[0] * 2)") call(21)
 
 ### 10-3. await
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · JS Future의 `await`는 호출한 코루틴을 대기시킨다. 다른 실행 가능한 코루틴은 계속 진행할 수 있다. [레슨 9](lesson_learned_9.md)
+
 ```io
 result := JS get("Promise") resolve("hello")
 result await   // IoFuture.await — FRAME_STATE_AWAIT_JS 진입
@@ -285,6 +295,8 @@ result await println
 ---
 
 ## 11. Node.js 브리지 구현 시 주의사항
+
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · 현재 Node 패키지는 `@iolanguage/io`가 제공하는 VM과 출력 처리를 사용한다. [레슨 9](lesson_learned_9.md)
 
 1. **`clock_time_get`**: `process.hrtime.bigint()`로 구현. `Date.now()` 등 ms 단위 사용 시 정밀도 부족.
 2. **`fd_write`**: WASI stdout/stderr → `process.stdout.write` / `process.stderr.write`로 연결.
