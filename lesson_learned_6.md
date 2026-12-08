@@ -273,6 +273,8 @@ C stack:  [ IoState_evalLoop_() ]   ← 항상 이게 전부
 
 ## 11. Function Coloring이 없는 근본 이유
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · JS Promise를 기다릴 때도 코루틴의 힙 프레임은 보존된다. 호스트가 예약한 tick에서 이어서 실행한다. [레슨 9](lesson_learned_9.md)
+
 동기 호출과 FutureProxy await의 eval loop 관점:
 
 ```
@@ -338,6 +340,8 @@ execution flow의 두 차원으로 분리하면 Io stackless와 전통 multi-thr
 ---
 
 ## 13. `@@` fire-and-forget actor가 실제로 실행되는 조건
+
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · JS Promise가 미결인 동안 실행 가능한 `@@` 작업이 기회를 얻을 수 있다. 완료가 필요하면 `@`로 보내고 결과를 사용한다. [레슨 9](lesson_learned_9.md)
 
 `@@method`는 항상 동작하는 게 아니다. `yieldingCoros` 스택 구조 때문에 **실행 기회를 얻으려면 조건이 필요하다**.
 

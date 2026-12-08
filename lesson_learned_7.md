@@ -37,6 +37,8 @@ next resume
 
 ## 2. JSYielder가 실행되지 않는 이유 — 스케줄러 스택 분석
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · Node에서는 `timeSlice`로 CPU 작업 중 JS 이벤트 루프에 실행 기회를 준다. [레슨 9](lesson_learned_9.md)
+
 ### 현상
 
 ```io
@@ -110,6 +112,8 @@ Lobby heavyCompute := method(n,
 ---
 
 ## 3. `FRAME_STATE_AWAIT_JS`와 Io 스케줄러의 관계
+
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · Promise의 결과는 Future에 전달되고, 스케줄러가 기다리던 코루틴을 재개한다. [레슨 9](lesson_learned_9.md)
 
 - `FRAME_STATE_AWAIT_JS` (`await` on JS Promise) → **VM 전체 정지** (`io_eval_input` returns status=2)
 - `io_resume_eval()` → FRAME_STATE_AWAIT_JS를 **트리거한 코루틴**을 직접 재개 (Io 스케줄러 우회)

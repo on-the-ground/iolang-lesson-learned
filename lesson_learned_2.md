@@ -127,6 +127,8 @@ IoState는 C 임베딩 API용으로 설계된 개념이며, WASM 빌드에서는
 
 ## 9. WASM 환경에서 parallelism 구현 방법
 
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · Node 패키지가 Worker 풀을 제공한다. VM 안의 동시성은 Io 코루틴이 담당하고 CPU 병렬 처리는 별도 Worker가 맡는다. [레슨 9](lesson_learned_9.md)
+
 | 원하는 것 | 방법 | 현재 브리지 지원 |
 |--|--|--|
 | Concurrency | Actor `@` | 완전 지원 |
@@ -482,6 +484,8 @@ FutureProxy/IoFuture는 `resolve()` 결과인 JS Promise가 브리지를 건너�
 ---
 
 ## 26. WASM에서 await의 구현: status=2 패턴
+
+> **2026-12-08 갱신 · io-nodejs 1.0.0-rc.1** · 실행 프레임은 힙에 보존되며, 호스트가 구동하는 스케줄러에서 대기 코루틴이 재개된다. [레슨 9](lesson_learned_9.md)
 
 **문제**: WASM은 동기 실행이다. `io_eval_input()` 호출 중 JS 이벤트 루프는 frozen.
 코루틴이 "잠든다"고 해도 깨워줄 Scheduler가 없다.
